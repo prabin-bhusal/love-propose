@@ -1,0 +1,871 @@
+/* ========================================
+   RESET & BASE STYLES
+   ======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 25%, #ff7675 50%, #fd79a8 75%, #a29bfe 100%);
+    background-attachment: fixed;
+    overflow: hidden;
+    color: #2d3436;
+    -webkit-font-smoothing: antialiased;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* ========================================
+   GAME CONTAINER
+   ======================================== */
+
+.game-container {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ========================================
+   BACKGROUND DECORATIONS
+   ======================================== */
+
+.background-decorations {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.floating-star {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.6;
+    animation: float-star 6s ease-in-out infinite;
+}
+
+@keyframes float-star {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-30px) rotate(180deg); }
+}
+
+/* ========================================
+   SCREENS & LAYOUT
+   ======================================== */
+
+.screen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(100px);
+    pointer-events: none;
+    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 1;
+}
+
+.screen.active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+    z-index: 10;
+}
+
+.screen.exit-left {
+    opacity: 0;
+    transform: translateX(-100%);
+    pointer-events: none;
+}
+
+.screen.exit-right {
+    opacity: 0;
+    transform: translateX(100%);
+    pointer-events: none;
+}
+
+.screen-content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    max-width: 500px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+    pointer-events: auto;
+}
+
+.screen-header {
+    width: 100%;
+    padding: 20px 20px 10px;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+/* ========================================
+   START SCREEN
+   ======================================== */
+
+.start-screen .screen-content {
+    justify-content: center;
+    text-align: center;
+}
+
+.heart-burst {
+    font-size: 80px;
+    margin-bottom: 20px;
+    animation: pulse-scale 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-scale {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.main-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #fd79a8, #a29bfe);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.subtitle-animated {
+    font-size: 1.1rem;
+    color: #636e72;
+    margin-bottom: 40px;
+    animation: fade-in-up 1s ease-out;
+}
+
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.music-toggle {
+    margin-bottom: 30px;
+}
+
+.music-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.3);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.music-btn:active {
+    transform: scale(0.95);
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.footer-text {
+    font-size: 0.9rem;
+    color: #636e72;
+    margin-top: 30px;
+    opacity: 0.7;
+}
+
+/* ========================================
+   BUTTONS
+   ======================================== */
+
+.btn {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    pointer-events: auto;
+    position: relative;
+    z-index: 100;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #fd79a8, #a29bfe);
+    color: white;
+    box-shadow: 0 10px 30px rgba(253, 121, 168, 0.3);
+}
+
+.btn-primary:active {
+    box-shadow: 0 5px 15px rgba(253, 121, 168, 0.2);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #55efc4, #74b9ff);
+    color: white;
+    box-shadow: 0 10px 30px rgba(85, 239, 196, 0.3);
+}
+
+.btn-success:active {
+    box-shadow: 0 5px 15px rgba(85, 239, 196, 0.2);
+}
+
+.btn-lg {
+    padding: 18px 40px;
+    font-size: 1.1rem;
+}
+
+.btn-icon {
+    font-size: 1.2rem;
+}
+
+.btn-proposal {
+    width: 100%;
+    max-width: 280px;
+    padding: 18px 30px;
+    font-size: 1.1rem;
+    margin: 10px auto;
+}
+
+/* ========================================
+   PROGRESS BAR
+   ======================================== */
+
+.progress-bar {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #fd79a8, #a29bfe);
+    transition: width 0.5s ease;
+}
+
+.level-indicator {
+    font-size: 0.9rem;
+    color: #636e72;
+    text-align: center;
+}
+
+/* ========================================
+   LEVEL SCREENS
+   ======================================== */
+
+.level-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fd79a8;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.level-message {
+    font-size: 1rem;
+    color: #636e72;
+    margin-bottom: 30px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.interaction-hint {
+    font-size: 0.9rem;
+    color: #636e72;
+    margin-top: 20px;
+    opacity: 0.7;
+    animation: pulse-opacity 2s ease-in-out infinite;
+}
+
+@keyframes pulse-opacity {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+/* ========================================
+   LEVEL 1 - HEARTS INTERACTION
+   ======================================== */
+
+.hearts-container {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+    margin: 30px 0;
+    width: 100%;
+    max-width: 280px;
+}
+
+.heart-tap {
+    width: 100%;
+    aspect-ratio: 1;
+    background: rgba(255, 255, 255, 0.8);
+    border: 2px solid #fd79a8;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    pointer-events: auto;
+    z-index: 50;
+}
+
+.heart-tap:active {
+    transform: scale(1.2);
+    background: #fd79a8;
+}
+
+.heart-tap.tapped {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.tap-count {
+    font-size: 0.95rem;
+    color: #636e72;
+    margin-top: 20px;
+}
+
+/* ========================================
+   LEVEL 2 - MESSAGE CARDS
+   ======================================== */
+
+.messages-container {
+    width: 100%;
+    max-width: 350px;
+    margin: 30px 0;
+}
+
+.message-card {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    padding: 20px;
+    margin: 12px 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    text-align: center;
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid transparent;
+    pointer-events: auto;
+    z-index: 50;
+}
+
+.message-card.message-hidden {
+    background: rgba(253, 121, 168, 0.1);
+    border-color: #fd79a8;
+    color: transparent;
+}
+
+.message-card.message-hidden p {
+    color: transparent;
+}
+
+.message-card.message-revealed {
+    background: rgba(253, 121, 168, 0.2);
+    border-color: #fd79a8;
+}
+
+.message-card.message-revealed p {
+    color: #2d3436;
+    animation: reveal-message 0.6s ease-out;
+}
+
+.message-card p {
+    font-size: 1rem;
+    line-height: 1.5;
+    font-weight: 500;
+}
+
+@keyframes reveal-message {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ========================================
+   LEVEL 3 - MEMORIES CAROUSEL
+   ======================================== */
+
+.memories-carousel {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    width: 100%;
+    max-width: 320px;
+    margin: 30px 0;
+}
+
+.memory-card {
+    aspect-ratio: 1;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    backdrop-filter: blur(10px);
+    border: 2px solid transparent;
+    pointer-events: auto;
+    z-index: 50;
+}
+
+.memory-card:active {
+    transform: scale(1.08);
+}
+
+.memory-card.unlocked {
+    background: linear-gradient(135deg, rgba(253, 121, 168, 0.2), rgba(162, 155, 254, 0.2));
+    border-color: #fd79a8;
+    animation: unlock-memory 0.6s ease-out;
+}
+
+.memory-emoji {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.memory-card p {
+    font-size: 0.95rem;
+    text-align: center;
+    color: #2d3436;
+    font-weight: 500;
+}
+
+@keyframes unlock-memory {
+    0% {
+        transform: scale(0.8) rotate(-10deg);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* ========================================
+   LEVEL 4 - ACHIEVEMENTS
+   ======================================== */
+
+.achievements-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    width: 100%;
+    max-width: 320px;
+    margin: 30px 0;
+}
+
+.achievement {
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.5s ease;
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.achievement.unlocked {
+    opacity: 1;
+    transform: translateY(0);
+    background: linear-gradient(135deg, rgba(85, 239, 196, 0.2), rgba(116, 185, 255, 0.2));
+    animation: bounce-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.achievement-icon {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.achievement-text {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #2d3436;
+}
+
+@keyframes bounce-in {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) translateY(20px);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* ========================================
+   FINAL LEVEL - PROPOSAL
+   ======================================== */
+
+.final-screen {
+    background: rgba(0, 0, 0, 0.2) !important;
+}
+
+.proposal-build-up {
+    text-align: center;
+    animation: proposal-entrance 1s ease-out;
+}
+
+.ring-emoji {
+    font-size: 80px;
+    margin-bottom: 20px;
+    animation: ring-spin 2s ease-in-out infinite;
+}
+
+@keyframes ring-spin {
+    0%, 100% { transform: rotateZ(0deg); }
+    50% { transform: rotateZ(10deg); }
+}
+
+.proposal-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #fd79a8;
+    margin-bottom: 10px;
+}
+
+.proposal-question {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #2d3436;
+    margin-bottom: 20px;
+}
+
+.proposal-subtitle {
+    font-size: 1rem;
+    color: #636e72;
+    max-width: 300px;
+    line-height: 1.6;
+    margin-bottom: 40px;
+}
+
+@keyframes proposal-entrance {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.proposal-buttons {
+    width: 100%;
+    max-width: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* ========================================
+   CELEBRATION SCREEN
+   ======================================== */
+
+.celebration-screen {
+    background: radial-gradient(circle, rgba(253, 121, 168, 0.3), rgba(162, 155, 254, 0.3)) !important;
+}
+
+.celebration-message {
+    text-align: center;
+    animation: celebration-pop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.big-emoji {
+    font-size: 100px;
+    margin-bottom: 20px;
+    animation: emoji-bounce 1.5s ease-in-out infinite;
+}
+
+@keyframes emoji-bounce {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.1); }
+}
+
+.celebration-message h2 {
+    font-size: 2.2rem;
+    color: #fd79a8;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.celebration-message p {
+    font-size: 1.1rem;
+    color: #636e72;
+    margin-bottom: 40px;
+}
+
+@keyframes celebration-pop {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.final-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    max-width: 300px;
+}
+
+/* ========================================
+   CONFETTI
+   ======================================== */
+
+#confetti {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 999;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 480px) {
+    .main-title {
+        font-size: 2rem;
+    }
+
+    .level-title {
+        font-size: 1.6rem;
+    }
+
+    .btn {
+        padding: 14px 24px;
+        font-size: 0.95rem;
+    }
+
+    .btn-lg {
+        padding: 16px 32px;
+    }
+
+    .hearts-container {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        max-width: 240px;
+    }
+
+    .memories-carousel {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        max-width: 280px;
+    }
+
+    .achievements-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        max-width: 280px;
+    }
+
+    .achievement {
+        padding: 15px;
+    }
+
+    .achievement-icon {
+        font-size: 2rem;
+    }
+
+    .message-card {
+        padding: 15px;
+        min-height: 60px;
+    }
+
+    .ring-emoji {
+        font-size: 60px;
+    }
+
+    .proposal-title {
+        font-size: 2rem;
+    }
+
+    .proposal-question {
+        font-size: 1.5rem;
+    }
+
+    .big-emoji {
+        font-size: 80px;
+    }
+
+    .celebration-message h2 {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .main-title {
+        font-size: 1.7rem;
+    }
+
+    .level-title {
+        font-size: 1.4rem;
+    }
+
+    .btn {
+        padding: 12px 20px;
+        font-size: 0.9rem;
+    }
+
+    .hearts-container {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        max-width: 200px;
+    }
+
+    .message-card p {
+        font-size: 0.9rem;
+    }
+
+    .memory-emoji {
+        font-size: 2.5rem;
+    }
+
+    .achievement-icon {
+        font-size: 1.8rem;
+    }
+
+    .proposal-buttons {
+        max-width: 280px;
+    }
+}
+
+/* ========================================
+   LANDSCAPE MODE
+   ======================================== */
+
+@media (max-height: 600px) {
+    .screen-content {
+        padding: 15px;
+    }
+
+    .heart-burst {
+        font-size: 60px;
+        margin-bottom: 10px;
+    }
+
+    .main-title {
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+    }
+
+    .subtitle-animated {
+        font-size: 0.95rem;
+        margin-bottom: 15px;
+    }
+
+    .level-message {
+        margin-bottom: 15px;
+    }
+
+    .hearts-container,
+    .messages-container,
+    .memories-carousel,
+    .achievements-container {
+        margin: 15px 0;
+    }
+
+    .music-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+}
+
+/* ========================================
+   ANIMATIONS & TRANSITIONS
+   ======================================== */
+
+@keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slide-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Disable tap highlight on mobile */
+* {
+    -webkit-tap-highlight-color: transparent;
+}
